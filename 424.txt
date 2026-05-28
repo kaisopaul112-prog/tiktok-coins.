@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>TikTok Coins | Recharge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f5f5f5 !important;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #000;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Main container - mobile optimized */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            min-height: 100vh;
+        }
+
+        .coin-page {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        /* Content card - mobile friendly */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Title */
+        .title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .history-link {
+            color: #fe2c55;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Profile Banner - mobile */
+        .profile-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .profile-info-Q9sNRY {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            height: 44px;
+            width: 44px;
+            min-width: 44px;
+            cursor: pointer;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .name-coin-info-DYBHMR {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name-info-QbqROM {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .coin-info-7gryus {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .coin-info-7gryus svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .coin-number-qL_YHk {
+            font-size: 13px;
+            font-weight: 600;
+            color: #161823;
+        }
+
+        /* Editable Username Box - mobile */
+        .username-box {
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .username-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .username-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            background: white;
+            border-radius: 30px;
+            padding: 4px 14px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .username-input-wrapper:focus-within {
+            border-color: #fe2c55;
+        }
+
+        .username-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 0;
+            outline: none;
+            color: #161823;
+        }
+
+        .username-input::placeholder {
+            color: #aaa;
+        }
+
+        /* Recharge note - mobile */
+        .recharge-note {
+            background: #f8f8f8;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            border-left: 3px solid #fe2c55;
+            color: #fe2c55;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Coin grid - mobile 2 columns */
+        .coins-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .coin-card {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .coin-card.selected {
+            border-color: #fe2c55;
+            background: #fff0f2;
+        }
+
+        .coin-card:hover {
+            border-color: #fe2c55;
+        }
+
+        .coin-svg svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .coin-amount {
+            font-size: 16px;
+            font-weight: 800;
+            margin-top: 6px;
+        }
+
+        .coin-price {
+            font-size: 12px;
+            color: #fe2c55;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        /* Custom card */
+        .custom-card {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .custom-card.selected {
+            border-color: #fe2c55;
+            background: #fff0f2;
+        }
+
+        .custom-input-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .custom-input {
+            width: 110px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 4px 6px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .custom-input:focus {
+            border-bottom-color: #fe2c55;
+        }
+
+        .custom-input::placeholder {
+            color: #bbb;
+            font-size: 11px;
+        }
+
+        .custom-badge {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 24px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .custom-sub {
+            font-size: 10px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Payment method section - mobile */
+        .payment-method-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .payment-label {
+            font-size: 13px;
+            color: #161823;
+        }
+
+        .payment-icons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .payment-icon-img {
+            height: 16px;
+            width: auto;
+        }
+
+        /* Total row */
+        .total-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0;
+            font-size: 15px;
+        }
+
+        .total-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fe2c55;
+        }
+
+        /* TUXButton - mobile */
+        .TUXButton {
+            background: #fe2c55;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+            width: 100%;
+        }
+
+        .TUXButton--large {
+            padding: 12px 20px;
+            min-height: 44px;
+        }
+
+        .TUXButton--primary {
+            background: #fe2c55;
+            color: white;
+        }
+
+        .TUXButton:active {
+            opacity: 0.8;
+            transform: scale(0.98);
+        }
+
+        .TUXButton-label {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .recharge-button-container {
+            margin: 10px 0 14px 0;
+        }
+
+        .secure-payment {
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        .secure-payment svg {
+            width: 55px;
+            height: 23px;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        /* Order Summary Modal - mobile */
+        .order-summary-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .account-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-avatar-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 14px 0;
+        }
+
+        .total-amount {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fe2c55;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 14px 0;
+        }
+
+        .payment-method-select {
+            margin: 14px 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .payment-option.selected {
+            border-color: #fe2c55;
+            background: #fff0f2;
+        }
+
+        .custom-radio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-outer {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-option.selected .radio-outer {
+            border-color: #fe2c55;
+        }
+
+        .radio-inner {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fe2c55;
+            transform: scale(0);
+            transition: transform 0.2s;
+        }
+
+        .payment-option.selected .radio-inner {
+            transform: scale(1);
+        }
+
+        .terms-text {
+            font-size: 10px;
+            color: #888;
+            margin: 14px 0;
+            line-height: 1.4;
+        }
+
+        .pay-button {
+            background: #fe2c55;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+
+        .pay-button:active {
+            opacity: 0.8;
+            transform: scale(0.98);
+        }
+
+        /* Success Notification - mobile */
+        .success-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+            width: 85%;
+            max-width: 300px;
+        }
+
+        .success-notification.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .checkmark-circle {
+            width: 55px;
+            height: 55px;
+            background: #1b5e20;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .checkmark-svg {
+            width: 30px;
+            height: 30px;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+
+        .success-message {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .success-coins {
+            font-weight: 700;
+            color: #fe2c55;
+        }
+
+        .success-username {
+            font-weight: 700;
+            color: #161823;
+        }
+
+        .success-footer {
+            font-size: 10px;
+            color: #000000;
+            font-weight: 500;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Main Content -->
+<div class="main-container">
+    <div class="coin-page">
+        <div class="content-card">
+            <!-- Title -->
+            <div class="title-section">
+                <h1 class="title">Get Coins</h1>
+                <span class="history-link">View transaction history</span>
+            </div>
+
+            <!-- Profile Banner -->
+            <div class="profile-banner">
+                <div class="profile-info-Q9sNRY">
+                    <img loading="lazy" alt="" src="https://p19-common-sign.tiktokcdn.com/tos-maliva-avt-0068/7310199914919673862~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&amp;refresh_token=b64f361b&amp;x-expires=1780099200&amp;x-signature=fIv6QN%2FC6ZjxHyML%2BIBMY5OP2gk%3D&amp;t=4d5b0474&amp;ps=13740610&amp;shp=a5d48078&amp;shcp=81f88b70&amp;idc=my" class="profile-avatar">
+                    <div class="name-coin-info-DYBHMR">
+                        <div class="name-info-QbqROM H3-Semibold" data-e2e="wallet-user-name">TikTok Recharge</div>
+                        <div class="coin-info-7gryus">
+                            <svg viewBox="0 0 48 48" fill="currentColor">
+                                <use href="#Icon_Color_Tiktok_Coin_svg__a"></use>
+                            </svg>
+                            <span class="coin-number-qL_YHk">2,340,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editable Username Box -->
+            <div class="username-box">
+                <span class="username-label">Send to:</span>
+                <div class="username-input-wrapper">
+                    <input type="text" class="username-input" id="usernameInput" placeholder="Enter username" value="" maxlength="30">
+                </div>
+            </div>
+
+            <!-- Recharge Note -->
+            <div class="recharge-note">
+                💡 Recharge: Save around 25% with a lower third-party service fee.
+            </div>
+
+            <!-- Coin Grid -->
+            <div class="coins-grid" id="coinsGrid"></div>
+
+            <!-- Payment Method Section -->
+            <div class="payment-method-container">
+                <span class="payment-label">Payment method</span>
+                <div class="payment-icons">
+                    <img class="payment-icon-img" src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/visa_acffbd.png" alt="VISA">
+                    <img class="payment-icon-img" src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/mastercard_light_5865fd.png" alt="MASTER">
+                    <img class="payment-icon-img" src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/discover_4adc90.png" alt="DISCOVER">
+                    <img class="payment-icon-img" src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/card_american_express_51cd3f.png" alt="AMEX">
+                    <img class="payment-icon-img" src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/diners_0faca9.png" alt="DINERS">
+                    <img class="payment-icon-img" src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/GCash_70e54c.png" alt="GCASH">
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="total-row">
+                <span>Total</span>
+                <span class="total-price" id="totalPrice">$219.91</span>
+            </div>
+
+            <!-- TUXButton Recharge Button -->
+            <div class="recharge-button-container">
+                <button class="TUXButton TUXButton--default TUXButton--large TUXButton--primary" aria-disabled="false" type="button" data-e2e="wallet-buy-now-button" aria-label="Recharge" id="rechargeBtn">
+                    <div class="TUXButton-content">
+                        <div class="TUXButton-label">Recharge</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Secure Payment -->
+            <div class="secure-payment">
+                <svg viewBox="0 0 65 27" fill="none">
+                    <rect width="63" height="26" x="1.287" y="0.5" fill="#60A901" fill-opacity="0.1" rx="13"/>
+                    <path fill="#8BC73F" fill-rule="evenodd" d="M13.736 8.421a.484.484 0 0 1 .674 0c.177.173.472.349.854.515a9.5 9.5 0 0 0 1.202.414 16 16 0 0 0 1.467.332l.022.004h.005c.23.038.399.232.399.46v.168l-.002.473c-.002.408-.006.99-.015 1.687 0 2.007-.9 3.456-1.856 4.395a6.6 6.6 0 0 1-1.383 1.043 4 4 0 0 1-.558.264 1.4 1.4 0 0 1-.472.11 1.4 1.4 0 0 1-.472-.11 4 4 0 0 1-.558-.264 6.6 6.6 0 0 1-1.383-1.043c-.957-.939-1.855-2.387-1.856-4.394a175 175 0 0 1-.016-2.129v-.2c0-.228.168-.422.397-.46h.006l.022-.004a10 10 0 0 0 .414-.079c.275-.056.65-.141 1.053-.253a9.5 9.5 0 0 0 1.203-.414c.382-.166.676-.342.853-.515m2.287 3.49a.24.24 0 0 1-.01.336l-2.089 1.98a.476.476 0 0 1-.646.007l-1.013-.912a.24.24 0 0 1-.018-.336l.319-.354a.24.24 0 0 1 .336-.018l.687.618 1.77-1.676a.24.24 0 0 1 .336.009z" clip-rule="evenodd"/>
+                    <rect width="63" height="26" x="1.287" y="0.5" stroke="#60A901" rx="13"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Summary Modal -->
+<div id="orderModal" class="modal-overlay">
+    <div class="order-summary-modal">
+        <div class="modal-header">
+            <h2>Order summary</h2>
+            <button class="close-modal" id="closeModalBtn">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="account-section">
+                <div class="account-info">
+                    <img class="account-avatar-img" src="https://p19-common-sign.tiktokcdn.com/tos-maliva-avt-0068/7310199914919673862~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&amp;refresh_token=b64f361b&amp;x-expires=1780099200&amp;x-signature=fIv6QN%2FC6ZjxHyML%2BIBMY5OP2gk%3D&amp;t=4d5b0474&amp;ps=13740610&amp;shp=a5d48078&amp;shcp=81f88b70&amp;idc=my" alt="Avatar">
+                    <span style="font-weight: 600;" id="modalUsername">Not specified</span>
+                </div>
+                <svg fill="currentColor" color="#00cc66" width="14" height="14" viewBox="0 0 48 48">
+                    <path d="m32.26 16.62-1.7-1.07a1.02 1.02 0 0 0-1.4.33l-6.65 10.66-3.6-4.1a1 1 0 0 0-1.42-.11l-1.52 1.33a1.01 1.01 0 0 0-.1 1.42l5.38 6.15a2 2 0 0 0 3.23-.26l8.1-12.96c.29-.48.15-1.1-.32-1.4Z"></path>
+                    <path d="M5 10.53V23.2c0 14.16 14.76 21.85 18.26 23.47.48.22 1 .22 1.48 0C28.24 45.05 43 37.37 43 23.2V10.53c0-1.2-1.06-2.19-2.26-2.29-3.06-.26-8.88-1.53-15.35-7a2.17 2.17 0 0 0-2.78 0c-6.47 5.47-12.3 6.74-15.35 7C6.06 8.34 5 9.32 5 10.53Z"></path>
+                </svg>
+            </div>
+            <div class="divider"></div>
+            <div class="total-section">
+                <span style="font-weight: 700; font-size: 16px;">Total</span>
+                <span class="total-amount" id="modalTotal">$219.91</span>
+            </div>
+            <div class="total-section">
+                <span style="font-size: 12px; color: #666;" id="modalCoins">17,500 Coins</span>
+                <span style="font-size: 12px; color: #666;" id="modalPrice">$219.91</span>
+            </div>
+            <div class="divider"></div>
+            <div style="font-weight: 600; margin: 14px 0; font-size: 14px;">Payment method</div>
+            <div class="payment-method-select">
+                <div class="payment-option selected" data-payment="gcash">
+                    <div class="custom-radio">
+                        <div class="radio-outer">
+                            <div class="radio-inner"></div>
+                        </div>
+                    </div>
+                    <span style="flex: 1; font-size: 13px;">GCash</span>
+                    <img src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/GCash_70e54c.png" height="18">
+                </div>
+                <div class="payment-option" data-payment="card">
+                    <div class="custom-radio">
+                        <div class="radio-outer">
+                            <div class="radio-inner"></div>
+                        </div>
+                    </div>
+                    <span style="flex: 1; font-size: 13px;">Add credit or debit card</span>
+                    <div style="display: flex; gap: 3px;">
+                        <img src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/visa_acffbd.png" height="16">
+                        <img src="https://lf16-co-sg.tiktokcdn-us.com/obj/pipo-sgcompliance/sky/mastercard_light_5865fd.png" height="16">
+                    </div>
+                </div>
+            </div>
+            <div class="terms-text">
+                By tapping <strong>Pay</strong>, you agree to our <strong>Virtual Items Policy</strong>. By using any amount of Coins within 14 days after the purchase, you acknowledge and confirm that you will no longer be eligible for a refund.
+            </div>
+            <button class="pay-button" id="payBtn">Pay now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Notification -->
+<div id="successNotification" class="success-notification">
+    <div class="checkmark-circle">
+        <svg class="checkmark-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+    </div>
+    <div class="success-title">Successful recharge!</div>
+    <div class="success-message">
+        <span class="success-coins" id="successCoins">0 Coins</span> sent to <span class="success-username" id="successUsername">user</span>
+    </div>
+    <div class="success-footer">
+        This operation has been completed. It will be processed within 24 hours!
+    </div>
+</div>
+
+<script>
+    const coinIcon16px = `<svg viewBox="0 0 48 48" fill="currentColor" width="14" height="14"><use href="#Icon_Color_Tiktok_Coin_svg__a"></use></svg>`;
+    
+    const tiktokCoinSVG = `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><use href="#Icon_Color_Tiktok_Coin_svg__a"></use></svg>`;
+
+    const packages = [
+        { coins: 30, price: 0.38 },
+        { coins: 350, price: 4.47 },
+        { coins: 700, price: 8.88 },
+        { coins: 1400, price: 17.67 },
+        { coins: 3500, price: 44.05 },
+        { coins: 7000, price: 88.02 },
+        { coins: 17500, price: 219.91 }
+    ];
+
+    let selectedCoins = 17500;
+    let selectedPrice = 219.91;
+    let isCustomSelected = false;
+    let customCoinsValue = 0;
+    let rawCustomValue = '';
+
+    function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function calculatePriceUSD(coins) {
+        let rate = 0.0126;
+        if (coins >= 2000000) rate = 0.0112;
+        else if (coins >= 1000000) rate = 0.0115;
+        else if (coins >= 500000) rate = 0.0119;
+        else if (coins >= 100000) rate = 0.0122;
+        else if (coins >= 50000) rate = 0.0124;
+        return coins * rate;
+    }
+
+    function updateTotalPrice() {
+        document.getElementById('totalPrice').innerText = `$${selectedPrice.toFixed(2)}`;
+    }
+
+    function handleCustomInput(value) {
+        let cleanValue = value.replace(/,/g, '');
+        let coins = parseInt(cleanValue);
+        if (isNaN(coins)) coins = 0;
+        selectedCoins = coins;
+        selectedPrice = calculatePriceUSD(coins);
+        customCoinsValue = coins;
+        rawCustomValue = value;
+        updateTotalPrice();
+        const customInput = document.getElementById('customAmountInput');
+        if (customInput && document.activeElement !== customInput && coins > 0) {
+            customInput.value = formatNumber(coins);
+        }
+    }
+
+    function openOrderModal() {
+        const username = document.getElementById('usernameInput').value;
+        const displayUsername = username && username.trim() !== '' ? username : 'Not specified';
+        document.getElementById('modalUsername').innerText = displayUsername;
+        document.getElementById('modalTotal').innerText = `$${selectedPrice.toFixed(2)}`;
+        document.getElementById('modalCoins').innerText = `${formatNumber(selectedCoins)} Coins`;
+        document.getElementById('modalPrice').innerText = `$${selectedPrice.toFixed(2)}`;
+        document.getElementById('orderModal').classList.add('active');
+    }
+
+    function closeOrderModal() {
+        document.getElementById('orderModal').classList.remove('active');
+    }
+
+    function showSuccessNotification() {
+        const username = document.getElementById('usernameInput').value;
+        const displayUsername = username && username.trim() !== '' ? username : 'Not specified';
+        document.getElementById('successCoins').innerHTML = `${formatNumber(selectedCoins)} Coins`;
+        document.getElementById('successUsername').innerText = displayUsername;
+        const notification = document.getElementById('successNotification');
+        notification.classList.add('active');
+        setTimeout(() => notification.classList.remove('active'), 5000);
+    }
+
+    function renderCoins() {
+        const grid = document.getElementById('coinsGrid');
+        grid.innerHTML = '';
+
+        packages.forEach(pkg => {
+            const card = document.createElement('div');
+            card.className = `coin-card ${!isCustomSelected && selectedCoins === pkg.coins ? 'selected' : ''}`;
+            card.innerHTML = `
+                <div class="coin-svg">${tiktokCoinSVG}</div>
+                <div class="coin-amount">${formatNumber(pkg.coins)}</div>
+                <div class="coin-price">$${pkg.price.toFixed(2)}</div>
+            `;
+            card.onclick = () => {
+                selectedCoins = pkg.coins;
+                selectedPrice = pkg.price;
+                isCustomSelected = false;
+                renderCoins();
+                updateTotalPrice();
+                const customInput = document.getElementById('customAmountInput');
+                if (customInput) customInput.value = '';
+                rawCustomValue = '';
+            };
+            grid.appendChild(card);
+        });
+
+        const customCard = document.createElement('div');
+        customCard.className = `custom-card ${isCustomSelected ? 'selected' : ''}`;
+        customCard.innerHTML = `
+            <div class="custom-input-wrapper">
+                <input type="text" id="customAmountInput" class="custom-input" placeholder="Enter amount" value="${rawCustomValue && customCoinsValue > 0 ? formatNumber(customCoinsValue) : ''}">
+            </div>
+            <b class="custom-badge">Custom</b>
+            <div class="custom-sub">Enter any coin amount</div>
+        `;
+        customCard.onclick = (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            isCustomSelected = true;
+            renderCoins();
+            const input = document.getElementById('customAmountInput');
+            if (input) input.focus();
+        };
+        grid.appendChild(customCard);
+        
+        const customInput = document.getElementById('customAmountInput');
+        if (customInput) {
+            customInput.addEventListener('input', (e) => {
+                isCustomSelected = true;
+                let rawValue = e.target.value.replace(/,/g, '');
+                let numberValue = parseInt(rawValue);
+                if (!isNaN(numberValue)) {
+                    selectedCoins = numberValue;
+                    selectedPrice = calculatePriceUSD(numberValue);
+                    customCoinsValue = numberValue;
+                    updateTotalPrice();
+                    e.target.value = formatNumber(numberValue);
+                } else if (rawValue === '') {
+                    selectedCoins = 0;
+                    selectedPrice = 0;
+                    customCoinsValue = 0;
+                    updateTotalPrice();
+                    e.target.value = '';
+                }
+                const cards = document.querySelectorAll('.coin-card, .custom-card');
+                cards.forEach(c => c.classList.remove('selected'));
+                customCard.classList.add('selected');
+            });
+        }
+    }
+
+    function setupPaymentSelection() {
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+    }
+
+    document.getElementById('rechargeBtn').onclick = () => {
+        if (selectedCoins > 0) openOrderModal();
+        else alert('Please select or enter a coin amount');
+    };
+    document.getElementById('closeModalBtn').onclick = closeOrderModal;
+    document.getElementById('orderModal').onclick = (e) => {
+        if (e.target === document.getElementById('orderModal')) closeOrderModal();
+    };
+    document.getElementById('payBtn').onclick = () => {
+        closeOrderModal();
+        showSuccessNotification();
+    };
+
+    renderCoins();
+    updateTotalPrice();
+    setupPaymentSelection();
+</script>
+
+<svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="Icon_Color_Tiktok_Coin_svg__a">
+            <path d="M48 24a24 24 0 1 1-48 0 24 24 0 0 1 48 0Z" fill="#FFB84D"></path>
+            <path d="M47 24a23 23 0 1 1-46 0 23 23 0 0 1 46 0Z" fill="#FFDE55"></path>
+            <path d="M42 24a18 18 0 1 1-36 0 18 18 0 0 1 36 0Z" fill="#F7A300"></path>
+            <path d="M42 24a18 18 0 1 1-36 0 18 18 0 0 1 36 0Z" fill="#F7A80F"></path>
+            <path d="M41.94 25.5a18 18 0 1 0-35.88 0 18 18 0 0 1 35.88 0Z" fill="#E88B00"></path>
+            <path d="M41.94 25.5a18 18 0 1 0-35.88 0 18 18 0 0 1 35.88 0Z" fill="#F09207"></path>
+            <path d="M34.74 17.77v5.86c-2.06 0-4.05-.44-5.81-1.55v7.2a7.79 7.79 0 0 1-7.84 7.75 7.79 7.79 0 0 1-7.8-8.35 7.79 7.79 0 0 1 9.19-8.24v6c-.47-.13-.9-.26-1.39-.26a3.14 3.14 0 0 0-3.09 2.5 3.14 3.14 0 0 0 3.1 2.5c1.74 0 3.14-1.4 3.14-3.11V12.03h4.69a5.6 5.6 0 0 0 5.81 5.74Z" fill="#F09207"></path>
+            <path d="M34.34 18.18a5.78 5.78 0 0 1-5.82-5.74h-3.87v15.63c0 1.94-1.6 3.5-3.56 3.5a3.53 3.53 0 0 1-3.55-3.5 3.53 3.53 0 0 1 4.52-3.38v-3.9a7.38 7.38 0 0 0-8.4 7.28 7.38 7.38 0 0 0 7.43 7.34c4.1 0 7.43-3.29 7.43-7.34v-7.98a9.73 9.73 0 0 0 5.82 1.92v-3.83Z" fill="#fff"></path>
+        </g>
+    </defs>
+</svg>
+</body>
+</html>
